@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="admin_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="manage_users.html"><i class="fa-solid fa-users"></i><span>Manage Users</span></a></li>
+                <li><a href="manage_resources.html"><i class="fa-solid fa-door-open"></i><span>Manage Resources</span></a></li>
+                <li><a href="manage_schedule.html"><i class="fa-solid fa-calendar-days"></i><span>Manage Schedule</span></a></li>
+                <li><a href="payment_verification.html"><i class="fa-solid fa-credit-card"></i><span>Verify Payment</span></a></li>
+                <li><a href="system_logs.html" class="active"><i class="fa-solid fa-list-check"></i><span>System Logs</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>System Logs</h2>
+                        <p>Monitor login records, admin activity, security logs and system actions.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="dashboard-cards">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>320</h3>
+                        <p>Today Logins</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>99.5%</h3>
+                        <p>System Uptime</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>04</h3>
+                        <p>Warnings</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>Filter Logs</h3>
+                </div>
+
+                <form action="../../backend/admin/system_logs.php" method="GET" class="smart-form report-filter">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="logType">Log Type</label>
+                            <select id="logType" name="log_type">
+                                <option value="">All Logs</option>
+                                <option value="login">Login Logs</option>
+                                <option value="payment">Payment Logs</option>
+                                <option value="resource">Resource Logs</option>
+                                <option value="schedule">Schedule Logs</option>
+                                <option value="security">Security Logs</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fromDate">From Date</label>
+                            <input type="date" id="fromDate" name="from_date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="toDate">To Date</label>
+                            <input type="date" id="toDate" name="to_date">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <i class="fa-solid fa-filter"></i>
+                        Filter Logs
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>Recent System Logs</h3>
+                    <button class="small-btn">
+                        <i class="fa-solid fa-download"></i>
+                        Export Logs
+                    </button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Activity</th>
+                            <th>IP Address</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>LOG-1001</td>
+                            <td>Admin User</td>
+                            <td>Admin</td>
+                            <td>Verified payment PAY-0999</td>
+                            <td>192.168.1.10</td>
+                            <td>15 May 2026, 10:30 AM</td>
+                            <td><span class="status-badge active">Success</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>LOG-1002</td>
+                            <td>Rahim Ahmed</td>
+                            <td>Student</td>
+                            <td>Marked attendance</td>
+                            <td>192.168.1.22</td>
+                            <td>15 May 2026, 09:05 AM</td>
+                            <td><span class="status-badge active">Success</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>LOG-1003</td>
+                            <td>Unknown User</td>
+                            <td>Guest</td>
+                            <td>Failed login attempt</td>
+                            <td>192.168.1.55</td>
+                            <td>15 May 2026, 08:45 AM</td>
+                            <td><span class="status-badge danger">Failed</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>LOG-1004</td>
+                            <td>Karim Hasan</td>
+                            <td>Faculty</td>
+                            <td>Updated class schedule</td>
+                            <td>192.168.1.18</td>
+                            <td>14 May 2026, 03:15 PM</td>
+                            <td><span class="status-badge active">Success</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

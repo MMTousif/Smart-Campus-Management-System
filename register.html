@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Smart Campus</title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+
+        <div class="auth-left">
+            <div class="auth-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h1>Smart Campus</h1>
+            </div>
+
+            <h2>Create Your Account</h2>
+            <p>
+                Register to access smart attendance, resource booking, scheduling, 
+                payment and notification services.
+            </p>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-card register-card">
+                <h2>Register Account</h2>
+                <p class="auth-subtitle">Fill up the form to create an account</p>
+
+                <!-- 
+                    Backend connect করার সময় action হবে:
+                    action="backend/auth/register.php"
+                -->
+                <form id="registerForm" action="/Smart_Campus_Management_System2/backend/auth/register.php" method="POST">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="fullName" name="full_name" placeholder="Enter full name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentId">Student/Faculty ID</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-id-card"></i>
+                                <input type="text" id="studentId" name="user_id" placeholder="Enter ID" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="email" name="email" placeholder="Enter email address" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <select id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="EEE">EEE</option>
+                                    <option value="BBA">BBA</option>
+                                    <option value="English">English</option>
+                                    <option value="Civil">Civil</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">Register As</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-user-shield"></i>
+                                <select id="role" name="role" required>
+                                    <option value="">Select Role</option>
+                                    <option value="student">Student</option>
+                                    <option value="faculty">Faculty</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="password" name="password" placeholder="Create password" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm password" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-box">
+                        <label>
+                            <input type="checkbox" required>
+                            I agree to the terms and conditions
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-btn">Create Account</button>
+
+                    <p class="auth-link">
+                        Already have an account?
+                        <a href="login.html">Login Here</a>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS Link -->
+    <script src="assets/js/auth.js"></script>
+
+</body>
+</html>

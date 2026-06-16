@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Smart Campus</title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar Start -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a href="dashboard.html" class="active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="frontend/student/attendance.html">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="frontend/student/book_resource.html">
+                        <i class="fa-solid fa-door-open"></i>
+                        <span>Resource Booking</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="frontend/student/view_schedule.html">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Schedule</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="frontend/student/payment.html">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Payment</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="frontend/student/students_reports.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Notifications</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="backend/auth/logout.php" class="logout-link">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+
+            </ul>
+        </aside>
+        <!-- Sidebar End -->
+
+
+        <!-- Main Content Start -->
+        <main class="main-content">
+
+            <!-- Top Navbar Start -->
+            <nav class="top-navbar">
+
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Welcome to Smart Campus Management System</p>
+                    </div>
+                </div>
+
+                <div class="nav-right">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search here...">
+                    </div>
+
+                    <div class="notification-icon">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>3</span>
+                    </div>
+
+                    <div class="user-profile">
+                        <img src="assets/images/user.png" alt="User">
+                        <div>
+                            <h4>Student User</h4>
+                            <small>CSE Department</small>
+                        </div>
+                    </div>
+
+                </div>
+            </nav>
+            <!-- Top Navbar End -->
+
+
+            <!-- Dashboard Cards Start -->
+            <section class="dashboard-cards">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <h3>85%</h3>
+                        <p>Attendance</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <h3>05</h3>
+                        <p>Today's Classes</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <h3>02</h3>
+                        <p>Active Bookings</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-money-bill"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <h3>৳ 5,000</h3>
+                        <p>Due Payment</p>
+                    </div>
+                </div>
+
+            </section>
+            <!-- Dashboard Cards End -->
+
+
+            <!-- Dashboard Main Grid Start -->
+            <section class="dashboard-grid">
+
+                <!-- Schedule Box -->
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>Today's Schedule</h3>
+                        <a href="frontend/student/view_schedule.html">View All</a>
+                    </div>
+
+                    <div class="schedule-list">
+
+                        <div class="schedule-item">
+                            <div class="time">09:00 AM</div>
+                            <div>
+                                <h4>Software Engineering</h4>
+                                <p>Room 301 | Faculty: Mr. Rahman</p>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="time">11:00 AM</div>
+                            <div>
+                                <h4>Database Management System</h4>
+                                <p>Lab 2 | Faculty: Ms. Karim</p>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="time">02:00 PM</div>
+                            <div>
+                                <h4>Artificial Intelligence</h4>
+                                <p>Room 405 | Faculty: Dr. Hasan</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Notification Box -->
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>Recent Notifications</h3>
+                        <a href="#">View All</a>
+                    </div>
+
+                    <div class="notification-list">
+
+                        <div class="notice-item">
+                            <i class="fa-solid fa-bell"></i>
+                            <div>
+                                <h4>Class Rescheduled</h4>
+                                <p>AI class moved to 3:00 PM today.</p>
+                            </div>
+                        </div>
+
+                        <div class="notice-item">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <h4>Payment Reminder</h4>
+                                <p>Please complete your semester fee payment.</p>
+                            </div>
+                        </div>
+
+                        <div class="notice-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <div>
+                                <h4>Campus Event</h4>
+                                <p>Tech seminar will be held on Friday.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+            <!-- Dashboard Main Grid End -->
+
+
+            <!-- Quick Actions Start -->
+            <section class="quick-actions">
+
+                <h3>Quick Actions</h3>
+
+                <div class="quick-action-grid">
+
+                    <a href="frontend/student/attendance.html" class="quick-card">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>Mark Attendance</span>
+                    </a>
+
+                    <a href="frontend/student/book_resource.html" class="quick-card">
+                        <i class="fa-solid fa-door-open"></i>
+                        <span>Book Resource</span>
+                    </a>
+
+                    <a href="frontend/student/payment.html" class="quick-card">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Pay Fees</span>
+                    </a>
+
+                    <a href="frontend/student/students_reports.html" class="quick-card">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>View Reports</span>
+                    </a>
+
+                </div>
+
+            </section>
+            <!-- Quick Actions End -->
+
+        </main>
+        <!-- Main Content End -->
+
+    </div>
+
+
+    <!-- JS Link -->
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>

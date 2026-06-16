@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="admin_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="manage_users.html" class="active"><i class="fa-solid fa-users"></i><span>Manage Users</span></a></li>
+                <li><a href="manage_resources.html"><i class="fa-solid fa-door-open"></i><span>Manage Resources</span></a></li>
+                <li><a href="manage_schedule.html"><i class="fa-solid fa-calendar-days"></i><span>Manage Schedule</span></a></li>
+                <li><a href="payment_verification.html"><i class="fa-solid fa-credit-card"></i><span>Verify Payment</span></a></li>
+                <li><a href="system_logs.html"><i class="fa-solid fa-list-check"></i><span>System Logs</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Manage Users</h2>
+                        <p>Add, update, activate or deactivate student, faculty and admin accounts.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="dashboard-grid">
+
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>Add New User</h3>
+                    </div>
+
+                    <form action="../../backend/admin/manage_users.php" method="POST" class="smart-form">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="full_name" placeholder="Enter full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userCode">User ID</label>
+                                <input type="text" id="userCode" name="user_code" placeholder="Student/Faculty ID" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="Enter email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="text" id="phone" name="phone" placeholder="Enter phone number">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="role">Role</label>
+                                <select id="role" name="role" required>
+                                    <option value="">Select Role</option>
+                                    <option value="student">Student</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="EEE">EEE</option>
+                                    <option value="BBA">BBA</option>
+                                    <option value="English">English</option>
+                                    <option value="Civil">Civil</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Account Status</label>
+                            <select id="status" name="status" required>
+                                <option value="active">Active</option>
+                                <option value="pending">Pending</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="auth-btn">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Add User
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>User Summary</h3>
+                    </div>
+
+                    <div class="resource-list">
+                        <div class="resource-card">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            <div>
+                                <h4>Students</h4>
+                                <p>Total Registered Students</p>
+                                <span class="status-badge active">980</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <div>
+                                <h4>Faculty</h4>
+                                <p>Total Faculty Members</p>
+                                <span class="status-badge active">210</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <div>
+                                <h4>Admins</h4>
+                                <p>Total System Admins</p>
+                                <span class="status-badge pending">05</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>All Users</h3>
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search user...">
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>STU-1001</td>
+                            <td>Rahim Ahmed</td>
+                            <td>rahim@example.com</td>
+                            <td>Student</td>
+                            <td>CSE</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="small-btn">Edit</button>
+                                <button class="small-btn danger">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>FAC-2001</td>
+                            <td>Karim Hasan</td>
+                            <td>karim@example.com</td>
+                            <td>Faculty</td>
+                            <td>EEE</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <button class="small-btn">Edit</button>
+                                <button class="small-btn danger">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>STU-1002</td>
+                            <td>Nusrat Jahan</td>
+                            <td>nusrat@example.com</td>
+                            <td>Student</td>
+                            <td>BBA</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="small-btn">Approve</button>
+                                <button class="small-btn danger">Reject</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

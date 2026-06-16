@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Verification | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card.pending {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .stat-card.present {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-card.late {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin: 10px 0 5px;
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .filter-bar {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-bar button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-approve-all {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-approve-all:hover {
+            background: #218838;
+        }
+
+        .btn-refresh {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-refresh:hover {
+            background: #138496;
+        }
+
+        .btn-approve {
+            background: #28a745;
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        .btn-approve:hover {
+            background: #218838;
+        }
+
+        .btn-reject {
+            background: #dc3545;
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        .btn-reject:hover {
+            background: #c82333;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .data-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .data-table tbody tr.verified {
+            background: #d4edda;
+            opacity: 0.7;
+        }
+
+        .data-table tbody tr.rejected {
+            background: #f8d7da;
+            opacity: 0.7;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-verified {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-on-time {
+            background: #e7f3ff;
+            color: #004085;
+        }
+
+        .badge-late {
+            background: #ffe7e7;
+            color: #721c24;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.error {
+            background: #dc3545;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="faculty_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="attendance_verification.html" class="active"><i class="fa-solid fa-user-check"></i><span>Verify Attendance</span></a></li>
+                <li><a href="class_schedule.html"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a></li>
+                <li><a href="faculty_reports.html"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div>
+                        <h2>Attendance Verification</h2>
+                        <p>Review and approve pending student attendance records.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Statistics Cards -->
+            <section class="stats-grid">
+                <div class="stat-card pending">
+                    <i class="fa-solid fa-hourglass-end fa-2x"></i>
+                    <h3 id="statPending">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card present">
+                    <i class="fa-solid fa-circle-check fa-2x"></i>
+                    <h3 id="statPresent">0</h3>
+                    <p>Present</p>
+                </div>
+                <div class="stat-card late">
+                    <i class="fa-solid fa-clock fa-2x"></i>
+                    <h3 id="statLate">0</h3>
+                    <p>Late</p>
+                </div>
+            </section>
+
+            <!-- Filter & Action Bar -->
+            <div class="filter-bar">
+                <div>
+                    <label>Course Code</label>
+                    <select id="filterCourse" onchange="applyFilters()">
+                        <option value="">All Courses</option>
+                        <option value="CSE-321">CSE-321</option>
+                        <option value="CSE-322">CSE-322</option>
+                        <option value="CSE-323">CSE-323</option>
+                        <option value="CSE-324">CSE-324</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Date</label>
+                    <input type="date" id="filterDate" onchange="applyFilters()">
+                </div>
+
+                <div style="display: flex; align-items: flex-end; gap: 10px;">
+                    <button class="btn-refresh" onclick="loadPendingAttendance()">
+                        <i class="fa-solid fa-rotate-right"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div>
+                    <h3 style="margin: 0; color: #333;">Pending Attendance Records</h3>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-approve-all" onclick="approveAllPending()">
+                        <i class="fa-solid fa-check-double"></i> Approve All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Attendance Table -->
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Student ID</th>
+                            <th style="width: 20%;">Name</th>
+                            <th style="width: 12%;">Course</th>
+                            <th style="width: 12%;">Date</th>
+                            <th style="width: 10%;">Time</th>
+                            <th style="width: 12%;">Status</th>
+                            <th style="width: 19%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <tr>
+                            <td colspan="7" class="loading">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Loading pending records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+
+    <script>
+    // ========================================
+    // PROFESSIONAL FACULTY ATTENDANCE SYSTEM
+    // Complete Enterprise Implementation
+    // ========================================
+
+    let pendingRecords = [];
+    let filteredRecords = [];
+
+    // Initialize
+    document.addEventListener("DOMContentLoaded", function() {
+        setTodayDate();
+        loadPendingAttendance();
+        setInterval(loadPendingAttendance, 30000); // Auto-refresh every 30 seconds
+    });
+
+    function setTodayDate() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById("filterDate").value = today;
+    }
+
+    function loadPendingAttendance() {
+        const tableBody = document.getElementById("attendanceTableBody");
+
+        fetch("../../backend/faculty/attendance_api.php?action=pending")
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    pendingRecords = data.data.records;
+                    updateStatistics(data.data.stats);
+                    applyFilters();
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="7" class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><p>Error loading records</p></td></tr>';
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                tableBody.innerHTML = '<tr><td colspan="7" class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><p>Failed to load records</p></td></tr>';
+            });
+    }
+
+    function updateStatistics(stats) {
+        document.getElementById("statPending").textContent = stats.total_pending;
+        document.getElementById("statPresent").textContent = stats.present_count;
+        document.getElementById("statLate").textContent = stats.late_count;
+    }
+
+    function applyFilters() {
+        const course = document.getElementById("filterCourse").value;
+        const date = document.getElementById("filterDate").value;
+
+        filteredRecords = pendingRecords.filter(record => {
+            let match = true;
+            if (course) match = match && record.course_code === course;
+            if (date) match = match && record.attendance_date === date;
+            return match;
+        });
+
+        renderTable();
+    }
+
+    function renderTable() {
+        const tableBody = document.getElementById("attendanceTableBody");
+
+        if (filteredRecords.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="7" class="empty-state">
+                <i class="fa-solid fa-check-circle"></i>
+                <p>No pending records to verify</p>
+            </td></tr>`;
+            return;
+        }
+
+        tableBody.innerHTML = filteredRecords.map(record => {
+            const dateObj = new Date(record.attendance_date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            const timeParts = record.attendance_time.split(":");
+            const time = timeParts[0] + ":" + timeParts[1];
+
+            const statusBadge = record.status === "late"
+                ? '<span class="badge badge-late">LATE</span>'
+                : '<span class="badge badge-on-time">ON TIME</span>';
+
+            return `<tr>
+                <td><strong>${htmlEncode(record.student_id)}</strong></td>
+                <td>${htmlEncode(record.student_name)}</td>
+                <td><strong>${htmlEncode(record.course_code)}</strong></td>
+                <td>${formattedDate}</td>
+                <td>${time}</td>
+                <td>${statusBadge}</td>
+                <td>
+                    <button class="btn-approve" onclick="approveRecord('${record.attendance_id}', '${htmlEncode(record.student_name)}', '${htmlEncode(record.course_code)}')">
+                        <i class="fa-solid fa-check"></i> Approve
+                    </button>
+                    <button class="btn-reject" onclick="rejectRecord('${record.attendance_id}', '${htmlEncode(record.student_name)}')">
+                        <i class="fa-solid fa-times"></i> Reject
+                    </button>
+                </td>
+            </tr>`;
+        }).join("");
+    }
+
+    function approveRecord(attendanceId, studentName, courseCode) {
+        updateAttendanceStatus(attendanceId, "approve", studentName, courseCode);
+    }
+
+    function rejectRecord(attendanceId, studentName) {
+        updateAttendanceStatus(attendanceId, "reject", studentName, "");
+    }
+
+    function updateAttendanceStatus(attendanceId, action, studentName, courseCode) {
+        const formData = new FormData();
+        formData.append("attendance_id", attendanceId);
+        formData.append("action_type", action);
+
+        // Find and disable the button
+        const button = event.target;
+        button.disabled = true;
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+
+        fetch("../../backend/faculty/attendance_api.php", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            button.disabled = false;
+
+            if (data.success) {
+                // Remove from pending and show updated table
+                pendingRecords = pendingRecords.filter(r => r.attendance_id !== attendanceId);
+                applyFilters();
+
+                showToast(`${studentName}'s attendance ${action}ed successfully`, "success");
+
+                // Reload statistics after 1 second
+                setTimeout(() => {
+                    loadPendingAttendance();
+                }, 1000);
+            } else {
+                button.innerHTML = action === "approve"
+                    ? '<i class="fa-solid fa-check"></i> Approve'
+                    : '<i class="fa-solid fa-times"></i> Reject';
+                showToast("Error: " + data.message, "error");
+            }
+        })
+        .catch(error => {
+            button.disabled = false;
+            button.innerHTML = action === "approve"
+                ? '<i class="fa-solid fa-check"></i> Approve'
+                : '<i class="fa-solid fa-times"></i> Reject';
+            showToast("Failed to update", "error");
+        });
+    }
+
+    function approveAllPending() {
+        if (filteredRecords.length === 0) {
+            showToast("No pending records to approve", "error");
+            return;
+        }
+
+        if (!confirm(`Approve all ${filteredRecords.length} pending records?`)) {
+            return;
+        }
+
+        let approved = 0;
+        let failed = 0;
+
+        filteredRecords.forEach(record => {
+            const formData = new FormData();
+            formData.append("attendance_id", record.attendance_id);
+            formData.append("action_type", "approve");
+
+            fetch("../../backend/faculty/attendance_api.php", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    approved++;
+                } else {
+                    failed++;
+                }
+
+                if (approved + failed === filteredRecords.length) {
+                    showToast(`Approved ${approved} records` + (failed > 0 ? `, Failed: ${failed}` : ""), approved > 0 ? "success" : "error");
+                    loadPendingAttendance();
+                }
+            });
+        });
+    }
+
+    function showToast(message, type = "info") {
+        const toast = document.createElement("div");
+        toast.className = "toast " + (type === "error" ? "error" : "");
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    function htmlEncode(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    </script>
+
+</body>
+</html>

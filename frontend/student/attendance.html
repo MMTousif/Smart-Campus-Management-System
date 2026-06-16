@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .submission-status {
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .submission-status.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            display: block;
+        }
+
+        .submission-status.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .qr-section {
+            border: 2px dashed #007bff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .qr-video-container {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .qr-video-container video {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #28a745;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-card.pending {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .stat-card.rejected {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .stat-card h3 {
+            font-size: 24px;
+            margin: 10px 0 5px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .attendance-table {
+            overflow-x: auto;
+        }
+
+        .status-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        .filter-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .filter-btn:hover {
+            border-color: #007bff;
+        }
+
+        .badge-verified {
+            background: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-block;
+        }
+
+        .badge-pending {
+            background: #ffc107;
+            color: #333;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-block;
+        }
+
+        .badge-rejected {
+            background: #dc3545;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-block;
+        }
+
+        .badge-on-time {
+            background: #17a2b8;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .badge-late {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn-loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="student_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="attendance.html" class="active"><i class="fa-solid fa-qrcode"></i><span>Attendance</span></a></li>
+                <li><a href="book_resource.html"><i class="fa-solid fa-door-open"></i><span>Resources</span></a></li>
+                <li><a href="view_schedule.html"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a></li>
+                <li><a href="payment.html"><i class="fa-solid fa-credit-card"></i><span>Fees</span></a></li>
+                <li><a href="students_reports.html"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div>
+                        <h2>Attendance Management</h2>
+                        <p>Mark your attendance using QR code or class code.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Statistics Cards -->
+            <section class="stats-grid">
+                <div class="stat-card success">
+                    <i class="fa-solid fa-circle-check fa-2x" style="margin-bottom: 10px;"></i>
+                    <h3 id="verifiedCount">0</h3>
+                    <p>Verified</p>
+                </div>
+                <div class="stat-card pending">
+                    <i class="fa-solid fa-hourglass-end fa-2x" style="margin-bottom: 10px;"></i>
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending Review</p>
+                </div>
+                <div class="stat-card rejected">
+                    <i class="fa-solid fa-circle-xmark fa-2x" style="margin-bottom: 10px;"></i>
+                    <h3 id="rejectedCount">0</h3>
+                    <p>Rejected</p>
+                </div>
+            </section>
+
+            <!-- Submission Status Message -->
+            <div id="submissionStatus" class="submission-status"></div>
+
+            <!-- Tab Navigation -->
+            <section class="dashboard-box" style="padding: 20px;">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('mark')">
+                        <i class="fa-solid fa-pen"></i> Mark Attendance
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('history')">
+                        <i class="fa-solid fa-history"></i> History
+                    </button>
+                </div>
+
+                <!-- Mark Attendance Tab -->
+                <div id="mark" class="tab-content active">
+                    <div class="form-section">
+                        <h3 style="margin-top: 0;">Select Submission Method</h3>
+                        <div class="tab-buttons" style="border-bottom: none;">
+                            <button class="tab-btn active" onclick="switchMethod('manual')">
+                                <i class="fa-solid fa-keyboard"></i> Manual Code
+                            </button>
+                            <button class="tab-btn" onclick="switchMethod('qr')">
+                                <i class="fa-solid fa-qrcode"></i> QR Code
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manual Code Submission -->
+                    <div id="manual" class="tab-content active form-section">
+                        <form id="manualAttendanceForm" class="smart-form">
+                            <div class="form-group">
+                                <label for="courseCode">Course Code <span style="color: red;">*</span></label>
+                                <select id="courseCode" name="course_code" required>
+                                    <option value="">Select Course</option>
+                                    <option value="CSE-321">CSE-321 - Software Engineering</option>
+                                    <option value="CSE-322">CSE-322 - Web Engineering</option>
+                                    <option value="CSE-323">CSE-323 - Database Management</option>
+                                    <option value="CSE-324">CSE-324 - Data Structures</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="classCode">Class Code <span style="color: red;">*</span></label>
+                                <input type="text" id="classCode" name="class_code" placeholder="Enter 4+ digit class code" required minlength="4">
+                                <small>Ask your instructor for the class code</small>
+                            </div>
+
+                            <button type="submit" class="auth-btn">
+                                <i class="fa-solid fa-check"></i> Submit Attendance
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- QR Code Submission -->
+                    <div id="qr" class="tab-content form-section" style="display: none;">
+                        <div class="qr-section">
+                            <h3>QR Code Scanner</h3>
+                            <div id="qrVideoContainer" class="qr-video-container">
+                                <video id="qrVideo" autoplay playsinline muted></video>
+                            </div>
+
+                            <div id="qrStatus" style="margin-top: 15px; font-size: 14px;">
+                                <p>📱 Point camera at QR code to scan</p>
+                            </div>
+
+                            <div style="margin-top: 15px;">
+                                <button id="startQRBtn" type="button" class="auth-btn">
+                                    <i class="fa-solid fa-camera"></i> Start QR Scanner
+                                </button>
+                                <button id="stopQRBtn" type="button" class="auth-btn" style="background: #dc3545; display: none;">
+                                    <i class="fa-solid fa-stop"></i> Stop Scanner
+                                </button>
+                            </div>
+
+                            <form id="qrAttendanceForm" class="smart-form" style="display: none; margin-top: 20px;">
+                                <div class="form-group">
+                                    <label for="courseCodeQR">Course Code</label>
+                                    <input type="text" id="courseCodeQR" name="course_code" readonly>
+                                </div>
+
+                                <button type="submit" class="auth-btn">
+                                    <i class="fa-solid fa-check"></i> Confirm & Submit
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="history" class="tab-content">
+                    <div style="margin-bottom: 20px;">
+                        <h3>Attendance History</h3>
+                        <div class="status-filter">
+                            <button class="filter-btn active" onclick="filterHistory('all')">All</button>
+                            <button class="filter-btn" onclick="filterHistory('verified')">Verified</button>
+                            <button class="filter-btn" onclick="filterHistory('pending')">Pending</button>
+                            <button class="filter-btn" onclick="filterHistory('rejected')">Rejected</button>
+                        </div>
+                    </div>
+
+                    <div class="attendance-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Verification</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceHistoryBody">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 30px;">
+                                        <div class="loading-spinner"></div>
+                                        <p>Loading your attendance records...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+    <script>
+    // ========================================
+    // PROFESSIONAL ATTENDANCE SYSTEM
+    // Student Module - Complete Implementation
+    // ========================================
+
+    let currentFilter = "all";
+    let allAttendanceRecords = [];
+    let qrStream = null;
+    let isQRScanning = false;
+
+    // Initialize on page load
+    document.addEventListener("DOMContentLoaded", function() {
+        loadAttendanceHistory();
+        setupFormHandlers();
+        setupQRScanner();
+    });
+
+    // Tab switching
+    function switchTab(tab) {
+        document.querySelectorAll(".tab-content").forEach(el => {
+            el.classList.remove("active");
+        });
+        document.getElementById(tab).classList.add("active");
+
+        document.querySelectorAll(".tab-buttons .tab-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+        event.target.classList.add("active");
+    }
+
+    function switchMethod(method) {
+        const manual = document.getElementById("manual");
+        const qr = document.getElementById("qr");
+        const manualBtn = document.querySelectorAll(".form-section .tab-btn")[0];
+        const qrBtn = document.querySelectorAll(".form-section .tab-btn")[1];
+
+        if (method === "manual") {
+            manual.style.display = "block";
+            qr.style.display = "none";
+            manualBtn.classList.add("active");
+            qrBtn.classList.remove("active");
+            stopQRScanner();
+        } else {
+            manual.style.display = "none";
+            qr.style.display = "block";
+            manualBtn.classList.remove("active");
+            qrBtn.classList.add("active");
+        }
+    }
+
+    // Form submission - Manual Code
+    function setupFormHandlers() {
+        const manualForm = document.getElementById("manualAttendanceForm");
+        if (manualForm) {
+            manualForm.addEventListener("submit", function(e) {
+                e.preventDefault();
+                submitAttendance("manual");
+            });
+        }
+
+        const qrForm = document.getElementById("qrAttendanceForm");
+        if (qrForm) {
+            qrForm.addEventListener("submit", function(e) {
+                e.preventDefault();
+                submitAttendance("qr");
+            });
+        }
+    }
+
+    function submitAttendance(type) {
+        const statusDiv = document.getElementById("submissionStatus");
+        const submitBtn = event.target.querySelector("button[type='submit']");
+
+        if (type === "manual") {
+            const courseCode = document.getElementById("courseCode").value;
+            const classCode = document.getElementById("classCode").value;
+
+            if (!courseCode || !classCode) {
+                showStatus("Please fill all required fields", "error");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("type", "manual");
+            formData.append("course_code", courseCode);
+            formData.append("class_code", classCode);
+            formData.append("attendance_date", new Date().toISOString().split('T')[0]);
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Submitting...';
+
+            fetch("../../backend/student/submit_attendance.php", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Submit Attendance';
+
+                if (data.success) {
+                    showStatus("✓ Attendance marked successfully! Status: " + data.data.status, "success");
+                    document.getElementById("manualAttendanceForm").reset();
+                    setTimeout(() => {
+                        loadAttendanceHistory();
+                        updateStatistics();
+                    }, 1500);
+                } else {
+                    showStatus("✗ " + data.message, "error");
+                }
+            })
+            .catch(error => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Submit Attendance';
+                showStatus("Error: " + error.message, "error");
+            });
+        }
+    }
+
+    function showStatus(message, type) {
+        const statusDiv = document.getElementById("submissionStatus");
+        statusDiv.textContent = message;
+        statusDiv.className = "submission-status " + type;
+        setTimeout(() => {
+            statusDiv.classList.remove("success", "error");
+        }, 5000);
+    }
+
+    // Load attendance history
+    function loadAttendanceHistory() {
+        const tableBody = document.getElementById("attendanceHistoryBody");
+
+        fetch("../../backend/student/get_my_attendance.php")
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    allAttendanceRecords = data.records;
+                    filterHistory("all");
+                    updateStatistics();
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: red;">Error loading records</td></tr>';
+                }
+            })
+            .catch(error => {
+                tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: red;">Failed to load records</td></tr>';
+            });
+    }
+
+    function filterHistory(status) {
+        currentFilter = status;
+        document.querySelectorAll(".status-filter .filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+        event.target.classList.add("active");
+
+        const tableBody = document.getElementById("attendanceHistoryBody");
+        let records = allAttendanceRecords;
+
+        if (status !== "all") {
+            records = records.filter(r => r.verification_status === status);
+        }
+
+        if (records.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No records found</td></tr>';
+            return;
+        }
+
+        tableBody.innerHTML = records.map(record => {
+            const dateObj = new Date(record.attendance_date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            const timeParts = record.attendance_time.split(":");
+            const formattedTime = timeParts[0] + ":" + timeParts[1];
+
+            const statusBadge = record.status === "late" 
+                ? '<span class="badge-late">LATE</span>' 
+                : '<span class="badge-on-time">ON TIME</span>';
+
+            const verificationBadge = record.verification_status === "verified"
+                ? '<span class="badge-verified">✓ Verified</span>'
+                : record.verification_status === "pending"
+                ? '<span class="badge-pending">⏳ Pending</span>'
+                : '<span class="badge-rejected">✗ Rejected</span>';
+
+            return `<tr>
+                <td><strong>${htmlEncode(record.course_code)}</strong></td>
+                <td>${formattedDate}</td>
+                <td>${formattedTime}</td>
+                <td>${htmlEncode(record.attendance_method)}</td>
+                <td>${statusBadge}</td>
+                <td>${verificationBadge}</td>
+            </tr>`;
+        }).join("");
+    }
+
+    function updateStatistics() {
+        const verified = allAttendanceRecords.filter(r => r.verification_status === "verified").length;
+        const pending = allAttendanceRecords.filter(r => r.verification_status === "pending").length;
+        const rejected = allAttendanceRecords.filter(r => r.verification_status === "rejected").length;
+
+        document.getElementById("verifiedCount").textContent = verified;
+        document.getElementById("pendingCount").textContent = pending;
+        document.getElementById("rejectedCount").textContent = rejected;
+    }
+
+    // QR Scanner Setup
+    function setupQRScanner() {
+        const startBtn = document.getElementById("startQRBtn");
+        const stopBtn = document.getElementById("stopQRBtn");
+
+        if (startBtn) {
+            startBtn.addEventListener("click", startQRScanner);
+        }
+        if (stopBtn) {
+            stopBtn.addEventListener("click", stopQRScanner);
+        }
+    }
+
+    function startQRScanner() {
+        const startBtn = document.getElementById("startQRBtn");
+        const stopBtn = document.getElementById("stopQRBtn");
+        const videoContainer = document.getElementById("qrVideoContainer");
+        const video = document.getElementById("qrVideo");
+
+        startBtn.style.display = "none";
+        stopBtn.style.display = "inline-block";
+
+        navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+        })
+        .then(stream => {
+            qrStream = stream;
+            video.srcObject = stream;
+            isQRScanning = true;
+            videoContainer.style.display = "block";
+            scanQRCode();
+        })
+        .catch(error => {
+            alert("Camera access denied: " + error.message);
+            startBtn.style.display = "inline-block";
+            stopBtn.style.display = "none";
+        });
+    }
+
+    function stopQRScanner() {
+        if (qrStream) {
+            qrStream.getTracks().forEach(track => track.stop());
+            qrStream = null;
+        }
+        isQRScanning = false;
+
+        document.getElementById("startQRBtn").style.display = "inline-block";
+        document.getElementById("stopQRBtn").style.display = "none";
+        document.getElementById("qrVideoContainer").style.display = "none";
+        document.getElementById("qrAttendanceForm").style.display = "none";
+    }
+
+    function scanQRCode() {
+        const video = document.getElementById("qrVideo");
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        function scan() {
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                ctx.drawImage(video, 0, 0);
+
+                try {
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const code = jsQR(imageData.data, canvas.width, canvas.height);
+
+                    if (code) {
+                        const qrData = code.data;
+                        document.getElementById("courseCodeQR").value = qrData;
+                        document.getElementById("qrAttendanceForm").style.display = "block";
+                        document.getElementById("qrStatus").innerHTML = "<p style='color: green;'>✓ QR Code Detected: " + qrData + "</p>";
+                        stopQRScanner();
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            if (isQRScanning) {
+                requestAnimationFrame(scan);
+            }
+        }
+
+        scan();
+    }
+
+    function htmlEncode(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Auto-refresh every 30 seconds
+    setInterval(() => {
+        loadAttendanceHistory();
+    }, 30000);
+    </script>
+
+</body>
+</html>

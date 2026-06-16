@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Attendance | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <meta http-equiv="refresh" content="0;url=attendance_verification.html">
+    <script>window.location.replace('attendance_verification.html');</script>
+    <p>If you are not redirected automatically, <a href="attendance_verification.html">click here</a>.</p>
+</body>
+</html>
+    function attachAttendanceButtons() {
+        const approveButtons = document.querySelectorAll(".approve-btn");
+        const rejectButtons = document.querySelectorAll(".reject-btn");
+
+        approveButtons.forEach(btn => {
+            btn.addEventListener("click", function() {
+                const attendanceId = this.dataset.id;
+                const studentName = this.dataset.name;
+                const courseCode = this.dataset.course;
+                updateAttendanceStatus(attendanceId, "approve", studentName, courseCode);
+            });
+        });
+
+        rejectButtons.forEach(btn => {
+            btn.addEventListener("click", function() {
+                const attendanceId = this.dataset.id;
+                const studentName = this.dataset.name;
+                const courseCode = this.dataset.course;
+                updateAttendanceStatus(attendanceId, "reject", studentName, courseCode);
+            });
+        });
+
+        // Approve All button
+        const approveAllBtn = document.getElementById("approveAllBtn");
+        if (approveAllBtn) {
+            approveAllBtn.addEventListener("click", function() {
+                if (!confirm("Approve all pending attendance records?")) return;
+                
+                const approveButtons = document.querySelectorAll(".approve-btn");
+                if (approveButtons.length === 0) {
+                    showToast("No pending records to approve", "info");
+                    return;
+                }
+
+                let approved = 0;
+                approveButtons.forEach(btn => {
+                    const attendanceId = btn.dataset.id;
+                    const studentName = btn.dataset.name;
+                    const courseCode = btn.dataset.course;
+                    
+                    // Disable button temporarily
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+
+                    updateAttendanceStatus(attendanceId, "approve", studentName, courseCode, function() {
+                        approved++;
+                    });
+                });
+            });
+        }
+    }
+
+    function updateAttendanceStatus(attendanceId, action, studentName, courseCode, callback) {
+        const formData = new FormData();
+        formData.append("attendance_id", attendanceId);
+        formData.append("action", action);
+
+        fetch("../../backend/faculty/update_attendance_status.php", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const row = document.getElementById("attendance-" + attendanceId);
+                if (row) {
+                    row.style.opacity = "0.6";
+                    const statusCell = row.querySelector("td:nth-child(7)");
+                    const actionCell = row.querySelector("td:nth-child(8)");
+                    
+                    const statusText = action === "approve" ? "Verified" : "Rejected";
+                    const badgeClass = action === "approve" ? "active" : "danger";
+                    
+                    statusCell.innerHTML = `<span class="status-badge ${badgeClass}">${statusText}</span>`;
+                    actionCell.innerHTML = `<small style="color: #666;">${statusText}</small>`;
+                }
+
+                const actionText = action === "approve" ? "approved" : "rejected";
+                showToast(`${studentName}'s attendance ${actionText} for ${courseCode}`, "success");
+                
+                if (callback) callback();
+            } else {
+                showToast("Error: " + data.message, "error");
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            showToast("Failed to update attendance status", "error");
+        });
+    }
+
+    function htmlEncode(text) {
+        if (!text) return "";
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    </script>

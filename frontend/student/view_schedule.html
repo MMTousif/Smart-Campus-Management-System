@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="student_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="attendance.html"><i class="fa-solid fa-qrcode"></i><span>Mark Attendance</span></a></li>
+                <li><a href="book_resource.html"><i class="fa-solid fa-door-open"></i><span>Book Resource</span></a></li>
+                <li><a href="view_schedule.html" class="active"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a></li>
+                <li><a href="payment.html"><i class="fa-solid fa-credit-card"></i><span>Pay Fees</span></a></li>
+                <li><a href="students_reports.html"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2>Class Schedule</h2>
+                        <p>View your weekly AI-generated class schedule.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="dashboard-cards">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>06</h3>
+                        <p>Total Courses</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>24</h3>
+                        <p>Weekly Hours</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>04</h3>
+                        <p>Classrooms</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>Weekly Schedule</h3>
+                    <button class="small-btn">
+                        <i class="fa-solid fa-download"></i>
+                        Download
+                    </button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Course</th>
+                            <th>Faculty</th>
+                            <th>Room</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>09:00 AM - 10:30 AM</td>
+                            <td>Software Engineering</td>
+                            <td>Mr. Rahman</td>
+                            <td>Room 301</td>
+                            <td><span class="status-badge active">Scheduled</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Sunday</td>
+                            <td>11:00 AM - 12:30 PM</td>
+                            <td>Database Management System</td>
+                            <td>Ms. Karim</td>
+                            <td>Lab 2</td>
+                            <td><span class="status-badge active">Scheduled</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Monday</td>
+                            <td>10:00 AM - 11:30 AM</td>
+                            <td>Artificial Intelligence</td>
+                            <td>Dr. Hasan</td>
+                            <td>Room 405</td>
+                            <td><span class="status-badge active">Scheduled</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>01:00 PM - 02:30 PM</td>
+                            <td>Computer Networks</td>
+                            <td>Mr. Islam</td>
+                            <td>Room 302</td>
+                            <td><span class="status-badge pending">Rescheduled</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>09:00 AM - 10:30 AM</td>
+                            <td>Web Engineering</td>
+                            <td>Ms. Akter</td>
+                            <td>Lab 1</td>
+                            <td><span class="status-badge active">Scheduled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/schedule.js"></script>
+
+</body>
+</html>

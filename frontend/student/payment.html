@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Portal | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .payment-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .method-button {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .method-button:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .method-button.active {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        .stat-icon.green {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .stat-icon.orange {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .stat-icon.red {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .stat-info h3 {
+            font-size: 24px;
+            margin: 0 0 4px 0;
+            color: #1f2937;
+        }
+
+        .stat-info p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 24px;
+            background: white;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            background: #f3f4f6;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-table thead {
+            background: #f3f4f6;
+        }
+
+        .payment-table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .payment-table td {
+            padding: 14px 16px;
+            border-top: 1px solid #e5e7eb;
+            color: #1f2937;
+            font-size: 14px;
+        }
+
+        .payment-table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .payment-table tbody tr.rejected {
+            opacity: 0.6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.verified {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.rejected {
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .method-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+        }
+
+        .no-data i {
+            font-size: 48px;
+            color: #d1d5db;
+            margin-bottom: 16px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .loading i {
+            font-size: 48px;
+            color: #2563eb;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar .form-select {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid #ef4444;
+        }
+
+        .alert.info {
+            background: #dbeafe;
+            color: #0c4a6e;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .currency {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .payment-table {
+                font-size: 12px;
+            }
+
+            .payment-table th, .payment-table td {
+                padding: 10px;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .filter-bar .form-select {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="student_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="attendance.html"><i class="fa-solid fa-qrcode"></i><span>Mark Attendance</span></a></li>
+                <li><a href="book_resource.html"><i class="fa-solid fa-door-open"></i><span>Book Resource</span></a></li>
+                <li><a href="view_schedule.html"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a></li>
+                <li><a href="payment.html" class="active"><i class="fa-solid fa-credit-card"></i><span>Payment Portal</span></a></li>
+                <li><a href="students_reports.html"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2>Payment Portal</h2>
+                        <p>Submit and track your fee payments.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Statistics Section -->
+            <section class="stats-grid" id="statsContainer">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="verifiedCount">0</h3>
+                        <p>Verified Payments</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-hourglass-end"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending Review</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="rejectedCount">0</h3>
+                        <p>Rejected</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3><span class="currency">৳</span> <span id="verifiedAmount">0</span></h3>
+                        <p>Total Verified</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts -->
+            <div class="alert" id="alertBox"></div>
+
+            <!-- Tabs -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="submit">
+                    <i class="fa-solid fa-credit-card"></i> Submit Payment
+                </button>
+                <button class="tab-btn" data-tab="history">
+                    <i class="fa-solid fa-history"></i> Payment History
+                </button>
+            </div>
+
+            <!-- Submit Payment Tab -->
+            <div class="tab-content active" id="submitTab">
+                <div class="payment-section">
+                    <h3 style="margin-top: 0; color: #1f2937;">Submit New Payment</h3>
+                    <p style="color: #6b7280; margin-bottom: 24px;">Submit your fee payment using online methods or bank transfer.</p>
+
+                    <form id="paymentForm">
+                        <div class="form-row">
+                            <div class="payment-form-group">
+                                <label class="form-label">Course Code <span style="color: #ef4444;">*</span></label>
+                                <input type="text" id="courseCode" class="form-input" placeholder="e.g., CSE-321" required>
+                            </div>
+
+                            <div class="payment-form-group">
+                                <label class="form-label">Amount <span style="color: #ef4444;">*</span></label>
+                                <div style="display: flex; gap: 8px;">
+                                    <span style="display: flex; align-items: center; padding: 12px; background: #f3f4f6; border-radius: 6px; font-weight: 600;">৳</span>
+                                    <input type="number" id="amount" class="form-input" placeholder="10000" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-form-group">
+                            <label class="form-label">Payment Method <span style="color: #ef4444;">*</span></label>
+                            <div class="payment-methods">
+                                <button type="button" class="method-button" data-method="bkash">
+                                    <i class="fa-solid fa-mobile"></i><br>bKash
+                                </button>
+                                <button type="button" class="method-button" data-method="nagad">
+                                    <i class="fa-solid fa-mobile"></i><br>Nagad
+                                </button>
+                                <button type="button" class="method-button" data-method="rocket">
+                                    <i class="fa-solid fa-paper-plane"></i><br>Rocket
+                                </button>
+                                <button type="button" class="method-button" data-method="card">
+                                    <i class="fa-solid fa-credit-card"></i><br>Card
+                                </button>
+                                <button type="button" class="method-button" data-method="bank_transfer">
+                                    <i class="fa-solid fa-building"></i><br>Bank
+                                </button>
+                            </div>
+                            <input type="hidden" id="paymentMethod" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="payment-form-group">
+                                <label class="form-label">Transaction ID <span style="color: #ef4444;">*</span></label>
+                                <input type="text" id="transactionId" class="form-input" placeholder="e.g., BKR1234567890" minlength="3" required>
+                            </div>
+
+                            <div class="payment-form-group">
+                                <label class="form-label">Remarks (Optional)</label>
+                                <input type="text" id="remarks" class="form-input" placeholder="e.g., Payment for Spring 2026">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitPaymentBtn">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Payment
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Payment History Tab -->
+            <div class="tab-content" id="historyTab">
+                <div class="payment-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
+                        <h3 style="margin: 0; color: #1f2937;">Payment History</h3>
+                        <button class="filter-btn" id="refreshBtn">
+                            <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="filter-bar">
+                        <select id="statusFilter" class="form-select">
+                            <option value="all">All Status</option>
+                            <option value="verified">Verified</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="loading" id="historyLoading">
+                        <i class="fa-solid fa-spinner"></i>
+                        <p>Loading payment history...</p>
+                    </div>
+
+                    <div id="historyContainer">
+                        <table class="payment-table">
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Course</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Transaction ID</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentTableBody">
+                                <tr>
+                                    <td colspan="7" class="no-data">
+                                        <i class="fa-solid fa-inbox"></i>
+                                        <p>No payments found</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        const studentId = localStorage.getItem("user_code");
+
+        // Method Selection
+        document.querySelectorAll(".method-button").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                document.querySelectorAll(".method-button").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById("paymentMethod").value = btn.dataset.method;
+            });
+        });
+
+        // Tab Navigation
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const tabName = btn.dataset.tab;
+                document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById(tabName + "Tab").classList.add("active");
+
+                if (tabName === "history") {
+                    loadPaymentHistory();
+                }
+            });
+        });
+
+        // Submit Payment
+        document.getElementById("paymentForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const courseCode = document.getElementById("courseCode").value;
+            const amount = parseFloat(document.getElementById("amount").value);
+            const paymentMethod = document.getElementById("paymentMethod").value;
+            const transactionId = document.getElementById("transactionId").value;
+            const remarks = document.getElementById("remarks").value;
+
+            if (!paymentMethod) {
+                showAlert("Please select a payment method", "error");
+                return;
+            }
+
+            const btn = document.getElementById("submitPaymentBtn");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner" style="animation: spin 1s linear infinite;"></i> Submitting...';
+
+            try {
+                const response = await fetch("../../backend/student/submit_payment.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        course_code: courseCode,
+                        amount: amount,
+                        payment_method: paymentMethod,
+                        transaction_id: transactionId,
+                        remarks: remarks
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showAlert("Payment submitted successfully! Status: Pending Review", "success");
+                    document.getElementById("paymentForm").reset();
+                    document.querySelectorAll(".method-button").forEach(b => b.classList.remove("active"));
+                    document.getElementById("paymentMethod").value = "";
+                    
+                    // Reload stats
+                    setTimeout(() => {
+                        loadPaymentStats();
+                        loadPaymentHistory();
+                    }, 1000);
+                } else {
+                    showAlert(data.message || "Failed to submit payment", "error");
+                }
+            } catch (error) {
+                showAlert("Error: " + error.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Payment';
+            }
+        });
+
+        // Load Payment Stats
+        async function loadPaymentStats() {
+            try {
+                const response = await fetch("../../backend/student/get_my_payments.php");
+                const data = await response.json();
+
+                if (data.success && data.data) {
+                    let verifiedCount = 0;
+                    let pendingCount = 0;
+                    let rejectedCount = 0;
+                    let verifiedAmount = 0;
+
+                    data.data.forEach(payment => {
+                        if (payment.status === "verified") {
+                            verifiedCount++;
+                            verifiedAmount += payment.amount;
+                        } else if (payment.status === "pending") {
+                            pendingCount++;
+                        } else if (payment.status === "rejected") {
+                            rejectedCount++;
+                        }
+                    });
+
+                    document.getElementById("verifiedCount").textContent = verifiedCount;
+                    document.getElementById("pendingCount").textContent = pendingCount;
+                    document.getElementById("rejectedCount").textContent = rejectedCount;
+                    document.getElementById("verifiedAmount").textContent = verifiedAmount.toLocaleString("bn-BD");
+                }
+            } catch (error) {
+                console.error("Error loading stats:", error);
+            }
+        }
+
+        // Load Payment History
+        async function loadPaymentHistory() {
+            const statusFilter = document.getElementById("statusFilter").value;
+            const loading = document.getElementById("historyLoading");
+            const container = document.getElementById("historyContainer");
+
+            loading.style.display = "block";
+
+            try {
+                const url = "../../backend/student/get_my_payments.php" + (statusFilter !== "all" ? "?status=" + statusFilter : "");
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.success && Array.isArray(data.data)) {
+                    const tbody = document.getElementById("paymentTableBody");
+                    tbody.innerHTML = "";
+
+                    if (data.data.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="7" class="no-data">
+                                    <i class="fa-solid fa-inbox"></i>
+                                    <p>No payments found</p>
+                                </td>
+                            </tr>
+                        `;
+                        return;
+                    }
+
+                    data.data.forEach(payment => {
+                        const date = new Date(payment.created_at).toLocaleDateString("bn-BD");
+                        const statusBadge = `<span class="status-badge ${payment.status}">${payment.status.toUpperCase()}</span>`;
+                        const methodBadge = `<span class="method-badge">${payment.payment_method.toUpperCase()}</span>`;
+
+                        const tr = document.createElement("tr");
+                        if (payment.status === "rejected") tr.classList.add("rejected");
+
+                        tr.innerHTML = `
+                            <td><strong>${payment.payment_id}</strong></td>
+                            <td>${payment.course_code || "-"}</td>
+                            <td><span class="currency">৳</span> ${payment.amount.toLocaleString("bn-BD")}</td>
+                            <td>${methodBadge}</td>
+                            <td>${payment.transaction_id}</td>
+                            <td>${statusBadge}</td>
+                            <td>${date}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            } catch (error) {
+                console.error("Error loading history:", error);
+                showAlert("Error loading payment history", "error");
+            } finally {
+                loading.style.display = "none";
+            }
+        }
+
+        // Show Alert
+        function showAlert(message, type) {
+            const alert = document.getElementById("alertBox");
+            alert.textContent = message;
+            alert.className = `alert ${type} show`;
+            setTimeout(() => alert.classList.remove("show"), 4000);
+        }
+
+        // Status Filter
+        document.getElementById("statusFilter").addEventListener("change", () => {
+            loadPaymentHistory();
+        });
+
+        // Refresh Button
+        document.getElementById("refreshBtn").addEventListener("click", () => {
+            loadPaymentHistory();
+        });
+
+        // Initial Load
+        loadPaymentStats();
+        loadPaymentHistory();
+
+        // Auto-refresh every 30 seconds
+        setInterval(() => {
+            if (document.getElementById("historyTab").classList.contains("active")) {
+                loadPaymentHistory();
+            }
+            loadPaymentStats();
+        }, 30000);
+    </script>
+
+</body>
+</html>

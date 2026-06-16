@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Reports | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="student_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="attendance.html"><i class="fa-solid fa-qrcode"></i><span>Mark Attendance</span></a></li>
+                <li><a href="book_resource.html"><i class="fa-solid fa-door-open"></i><span>Book Resource</span></a></li>
+                <li><a href="view_schedule.html"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a></li>
+                <li><a href="payment.html"><i class="fa-solid fa-credit-card"></i><span>Pay Fees</span></a></li>
+                <li><a href="students_reports.html" class="active"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2>Student Reports</h2>
+                        <p>View attendance, booking and payment reports.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="dashboard-cards">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>85%</h3>
+                        <p>Attendance</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>08</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>80%</h3>
+                        <p>Payment Complete</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>Generate Report</h3>
+                </div>
+
+                <form action="../../backend/student/get_student_reports.php" method="GET" class="smart-form report-filter">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType" name="report_type" required>
+                                <option value="">Select Report</option>
+                                <option value="attendance">Attendance Report</option>
+                                <option value="booking">Resource Booking Report</option>
+                                <option value="payment">Payment Report</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fromDate">From Date</label>
+                            <input type="date" id="fromDate" name="from_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="toDate">To Date</label>
+                            <input type="date" id="toDate" name="to_date" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Generate Report
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>Attendance Report</h3>
+                    <button class="small-btn">
+                        <i class="fa-solid fa-download"></i>
+                        Export PDF
+                    </button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Total Classes</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Software Engineering</td>
+                            <td>20</td>
+                            <td>18</td>
+                            <td>02</td>
+                            <td>90%</td>
+                            <td><span class="status-badge active">Good</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Database Management System</td>
+                            <td>18</td>
+                            <td>15</td>
+                            <td>03</td>
+                            <td>83%</td>
+                            <td><span class="status-badge active">Good</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Artificial Intelligence</td>
+                            <td>16</td>
+                            <td>12</td>
+                            <td>04</td>
+                            <td>75%</td>
+                            <td><span class="status-badge pending">Average</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>Payment Report</h3>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Total Fee</th>
+                            <th>Paid</th>
+                            <th>Due</th>
+                            <th>Last Payment</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>৳ 25,000</td>
+                            <td>৳ 20,000</td>
+                            <td>৳ 5,000</td>
+                            <td>12 May 2026</td>
+                            <td><span class="status-badge pending">Due</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

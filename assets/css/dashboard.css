@@ -1,0 +1,643 @@
+/* =========================================
+   Smart Campus Management System
+   Dashboard CSS
+   ========================================= */
+
+.dashboard-wrapper {
+    min-height: 100vh;
+    display: flex;
+    background: #f1f5f9;
+}
+
+/* =========================================
+   Sidebar
+   ========================================= */
+
+.sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: #0f172a;
+    color: #ffffff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 24px 18px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 25px;
+}
+
+.sidebar-logo i {
+    font-size: 32px;
+    color: #38bdf8;
+}
+
+.sidebar-logo span {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.sidebar-menu li a i {
+    width: 22px;
+    font-size: 18px;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.sidebar-menu li a.logout-link {
+    margin-top: 20px;
+    color: #fecaca;
+}
+
+.sidebar-menu li a.logout-link:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* =========================================
+   Main Content
+   ========================================= */
+
+.main-content {
+    width: calc(100% - 280px);
+    margin-left: 280px;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* =========================================
+   Top Navbar
+   ========================================= */
+
+.top-navbar {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 18px 22px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.menu-toggle {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 18px;
+    display: none;
+}
+
+.nav-left h2 {
+    color: #0f172a;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.nav-left p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.search-box {
+    height: 44px;
+    min-width: 250px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+}
+
+.search-box i {
+    color: #64748b;
+    margin-right: 10px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+}
+
+.notification-icon {
+    width: 44px;
+    height: 44px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.notification-icon span {
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    background: #dc2626;
+    color: #ffffff;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+.user-profile h4 {
+    color: #0f172a;
+    font-size: 15px;
+}
+
+.user-profile small {
+    color: #64748b;
+}
+
+/* =========================================
+   Dashboard Cards
+   ========================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.09);
+}
+
+.stat-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.stat-icon.blue {
+    background: #2563eb;
+}
+
+.stat-icon.green {
+    background: #16a34a;
+}
+
+.stat-icon.orange {
+    background: #f59e0b;
+}
+
+.stat-icon.red {
+    background: #dc2626;
+}
+
+.stat-info h3 {
+    color: #0f172a;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.stat-info p {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   Dashboard Grid / Boxes
+   ========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.dashboard-box {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 28px;
+}
+
+.box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.box-header h3 {
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.box-header a {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* =========================================
+   Schedule List
+   ========================================= */
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.schedule-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.schedule-item .time {
+    min-width: 92px;
+    background: #dbeafe;
+    color: #2563eb;
+    padding: 8px 10px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.schedule-item h4 {
+    color: #0f172a;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.schedule-item p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   Notifications
+   ========================================= */
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.notice-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.notice-item i {
+    width: 42px;
+    height: 42px;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notice-item h4 {
+    color: #0f172a;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.notice-item p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   Quick Actions
+   ========================================= */
+
+.quick-actions {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 28px;
+}
+
+.quick-actions h3 {
+    color: #0f172a;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.quick-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.quick-card {
+    background: #f8fafc;
+    padding: 24px 18px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.quick-card:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-5px);
+}
+
+.quick-card i {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.quick-card span {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* =========================================
+   QR / Camera Box
+   ========================================= */
+
+.qr-box {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.qr-camera {
+    min-height: 230px;
+    border: 2px dashed #bfdbfe;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-camera i {
+    font-size: 54px;
+    margin-bottom: 14px;
+}
+
+.qr-camera p {
+    font-weight: 700;
+}
+
+/* =========================================
+   Tables
+   ========================================= */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+.data-table thead {
+    background: #f8fafc;
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.data-table th {
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.data-table td {
+    color: #334155;
+}
+
+.data-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================================
+   Status Badge
+   ========================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-badge.active {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-badge.pending {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.status-badge.danger {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+
+.small-btn {
+    border: none;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.small-btn:hover {
+    background: #1e40af;
+}
+
+.small-btn.danger {
+    background: #dc2626;
+}
+
+.small-btn.danger:hover {
+    background: #991b1b;
+}
+
+/* =========================================
+   Resource Card
+   ========================================= */
+
+.resource-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.resource-card {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+}
+
+.resource-card i {
+    width: 52px;
+    height: 52px;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.resource-card h4 {
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.resource-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   Report Filter
+   ========================================= */
+
+.report-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* =========================================
+   Sidebar Hide Class for JS
+   ========================================= */
+
+.sidebar.active {
+    left: 0;
+}

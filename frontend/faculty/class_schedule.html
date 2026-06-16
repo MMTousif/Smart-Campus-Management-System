@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="faculty_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="attendance_verification.html"><i class="fa-solid fa-user-check"></i><span>Verify Attendance</span></a></li>
+                <li><a href="class_schedule.html" class="active"><i class="fa-solid fa-calendar-days"></i><span>Class Schedule</span></a></li>
+                <li><a href="faculty_reports.html"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Class Schedule</h2>
+                        <p>View assigned courses, class rooms and weekly schedule.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="dashboard-cards">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>04</h3>
+                        <p>Courses</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>18</h3>
+                        <p>Weekly Hours</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>03</h3>
+                        <p>Assigned Rooms</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>Weekly Class Schedule</h3>
+                    <button class="small-btn">
+                        <i class="fa-solid fa-download"></i>
+                        Download
+                    </button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Course</th>
+                            <th>Section</th>
+                            <th>Room/Lab</th>
+                            <th>Students</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>09:00 AM - 10:30 AM</td>
+                            <td>Software Engineering</td>
+                            <td>A</td>
+                            <td>Room 301</td>
+                            <td>55</td>
+                            <td><span class="status-badge active">Scheduled</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Sunday</td>
+                            <td>11:00 AM - 12:30 PM</td>
+                            <td>Web Engineering</td>
+                            <td>B</td>
+                            <td>Lab 1</td>
+                            <td>45</td>
+                            <td><span class="status-badge active">Scheduled</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Monday</td>
+                            <td>10:00 AM - 11:30 AM</td>
+                            <td>Database Management System</td>
+                            <td>A</td>
+                            <td>Lab 2</td>
+                            <td>50</td>
+                            <td><span class="status-badge active">Scheduled</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>02:00 PM - 03:30 PM</td>
+                            <td>Artificial Intelligence</td>
+                            <td>C</td>
+                            <td>Room 405</td>
+                            <td>40</td>
+                            <td><span class="status-badge pending">Rescheduled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="dashboard-grid">
+
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>Request Schedule Change</h3>
+                    </div>
+
+                    <form action="../../backend/faculty/update_class_schedule.php" method="POST" class="smart-form">
+
+                        <div class="form-group">
+                            <label for="courseCode">Course</label>
+                            <select id="courseCode" name="course_code" required>
+                                <option value="">Select Course</option>
+                                <option value="CSE-321">CSE-321 - Software Engineering</option>
+                                <option value="CSE-322">CSE-322 - Web Engineering</option>
+                                <option value="CSE-323">CSE-323 - DBMS</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newDate">New Date</label>
+                                <input type="date" id="newDate" name="new_date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="newTime">New Time</label>
+                                <input type="time" id="newTime" name="new_time" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reason">Reason</label>
+                            <textarea id="reason" name="reason" rows="4" placeholder="Write reason for schedule change" required></textarea>
+                        </div>
+
+                        <button type="submit" class="auth-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit Request
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>Upcoming Classes</h3>
+                    </div>
+
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <div class="time">Tomorrow</div>
+                            <div>
+                                <h4>Database Management System</h4>
+                                <p>10:00 AM | Lab 2 | Section A</p>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="time">Sunday</div>
+                            <div>
+                                <h4>Web Engineering</h4>
+                                <p>11:00 AM | Lab 1 | Section B</p>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <div class="time">Tuesday</div>
+                            <div>
+                                <h4>Artificial Intelligence</h4>
+                                <p>02:00 PM | Room 405 | Section C</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/schedule.js"></script>
+
+</body>
+</html>

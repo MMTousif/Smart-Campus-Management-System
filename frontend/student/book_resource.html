@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Resource | Smart Campus</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Smart Campus</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="student_dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a href="attendance.html"><i class="fa-solid fa-qrcode"></i><span>Mark Attendance</span></a></li>
+                <li><a href="book_resource.html" class="active"><i class="fa-solid fa-door-open"></i><span>Book Resource</span></a></li>
+                <li><a href="view_schedule.html"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a></li>
+                <li><a href="payment.html"><i class="fa-solid fa-credit-card"></i><span>Pay Fees</span></a></li>
+                <li><a href="students_reports.html"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a></li>
+                <li><a href="../../backend/auth/logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2>Book Resource</h2>
+                        <p>Reserve labs, classrooms or equipment for academic activities.</p>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="dashboard-grid">
+
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>Resource Booking Form</h3>
+                    </div>
+
+                    <form action="../../backend/student/book_resource.php" method="POST" class="smart-form">
+
+                        <div class="form-group">
+                            <label for="resourceType">Resource Type</label>
+                            <select id="resourceType" name="resource_type" required>
+                                <option value="">Select Resource Type</option>
+                                <option value="Classroom">Classroom</option>
+                                <option value="Computer Lab">Computer Lab</option>
+                                <option value="Seminar Hall">Seminar Hall</option>
+                                <option value="Projector">Projector</option>
+                                <option value="Equipment">Equipment</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="resourceName">Resource Name</label>
+                            <select id="resourceName" name="resource_name" required>
+                                <option value="">Select Resource</option>
+                                <option value="Room 301">Room 301</option>
+                                <option value="Computer Lab 2">Computer Lab 2</option>
+                                <option value="Seminar Hall A">Seminar Hall A</option>
+                                <option value="Projector 01">Projector 01</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingDate">Booking Date</label>
+                            <input type="date" id="bookingDate" name="booking_date" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startTime">Start Time</label>
+                                <input type="time" id="startTime" name="start_time" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="endTime">End Time</label>
+                                <input type="time" id="endTime" name="end_time" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="purpose">Purpose</label>
+                            <textarea id="purpose" name="purpose" rows="4" placeholder="Write booking purpose" required></textarea>
+                        </div>
+
+                        <button type="submit" class="auth-btn">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            Submit Booking Request
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="box-header">
+                        <h3>Available Resources</h3>
+                    </div>
+
+                    <div class="resource-list">
+
+                        <div class="resource-card">
+                            <i class="fa-solid fa-computer"></i>
+                            <div>
+                                <h4>Computer Lab 2</h4>
+                                <p>Capacity: 40 Students</p>
+                                <span class="status-badge active">Available</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card">
+                            <i class="fa-solid fa-chalkboard"></i>
+                            <div>
+                                <h4>Room 301</h4>
+                                <p>Capacity: 60 Students</p>
+                                <span class="status-badge active">Available</span>
+                            </div>
+                        </div>
+
+                        <div class="resource-card">
+                            <i class="fa-solid fa-video"></i>
+                            <div>
+                                <h4>Projector 01</h4>
+                                <p>Multimedia Device</p>
+                                <span class="status-badge pending">Booked</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="dashboard-box">
+                <div class="box-header">
+                    <h3>My Booking History</h3>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Resource</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Purpose</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Computer Lab 2</td>
+                            <td>16 May 2026</td>
+                            <td>10:00 AM - 12:00 PM</td>
+                            <td>Project Practice</td>
+                            <td><span class="status-badge active">Approved</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Seminar Hall A</td>
+                            <td>18 May 2026</td>
+                            <td>02:00 PM - 04:00 PM</td>
+                            <td>Presentation</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/booking.js"></script>
+
+</body>
+</html>
